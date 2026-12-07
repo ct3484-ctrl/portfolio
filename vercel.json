@@ -1,9 +1,14 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/:path*",
+      "src": "^/$",
       "has": [{ "type": "host", "value": "spareplate.catherinetsang.com" }],
-      "destination": "/spareplate/:path*"
+      "dest": "/spareplate/index.html"
+    },
+    {
+      "src": "^/(?!spareplate/)(.+)$",
+      "has": [{ "type": "host", "value": "spareplate.catherinetsang.com" }],
+      "dest": "/spareplate/$1"
     }
   ]
 }
