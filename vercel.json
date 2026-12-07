@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "spareplate.catherinetsang.com" }],
+      "destination": "/spareplate/:path*"
+    }
+  ]
+}
