@@ -1,5 +1,6 @@
 {
   "routes": [
+    { "src": "^/assets/resume\\.pdf$", "status": 308, "headers": { "Location": "/resume.pdf" } },
     {
       "src": "^/$",
       "has": [{ "type": "host", "value": "spareplate.catherinetsang.com" }],
@@ -9,6 +10,16 @@
       "src": "^/(?!spareplate/)(.+)$",
       "has": [{ "type": "host", "value": "spareplate.catherinetsang.com" }],
       "dest": "/spareplate/$1"
+    },
+    {
+      "src": "^/$",
+      "has": [{ "type": "host", "value": "tgtgprototype.catherinetsang.com" }],
+      "dest": "/tgtgprototype/index.html"
+    },
+    {
+      "src": "^/(?!tgtgprototype/)(.+)$",
+      "has": [{ "type": "host", "value": "tgtgprototype.catherinetsang.com" }],
+      "dest": "/tgtgprototype/$1"
     }
   ]
 }

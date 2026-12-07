@@ -303,9 +303,13 @@ body.dark-red #spot{background:radial-gradient(ellipse 60% 45% at 50% -6%,rgba(1
 .line-wrap.two{height:calc(var(--pw) * var(--lr,1.42) + 150px);margin-top:10px}
 @media (max-width:760px){.line-wrap.two{height:auto!important;margin-top:0}}
 .line-wrap.two + .line-wrap.two{margin-top:clamp(0px,2vh,24px)}
-.line-tag{max-width:1400px;margin:clamp(14px,3vh,34px) auto 0;padding:0 clamp(16px,3vw,40px);display:flex;position:relative;z-index:2}
-.line-tag span{font:600 12px/1 var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--cream);padding:8px 12px 7px;border-radius:2px;transform:rotate(-1.5deg);box-shadow:0 3px 10px rgba(0,0,0,.45)}
-.line-tag + .line-wrap.two{margin-top:0}
+.line-tag{max-width:1400px;margin:clamp(30px,6vh,64px) auto 0;padding:0 clamp(16px,3vw,40px);position:relative;z-index:2;line-height:1}
+.line-wrap + .line-tag{margin-top:clamp(18px,4vh,40px)}
+.line-tag .lt{position:relative;display:inline-block;background:url(assets/img/paper.jpg) 0 0/100% 100%;color:#3b2c20;font:500 12px/1 var(--type);letter-spacing:.18em;text-transform:uppercase;padding:15px 18px 11px;transform:rotate(-2.2deg);box-shadow:0 14px 22px -12px rgba(0,0,0,.95),0 1px 2px rgba(0,0,0,.5)}
+.line-tag .lt::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.45;pointer-events:none}
+.line-wrap + .line-tag .lt{transform:rotate(1.6deg)}
+.line-tag .tack{position:absolute;top:-5px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;z-index:1;background:radial-gradient(circle at 36% 30%,#fff1cc 0 14%,#d6ac5a 34%,#9a7034 70%,#5a3d18 100%);box-shadow:0 3px 4px rgba(0,0,0,.65),inset 0 -1px 1px rgba(0,0,0,.35)}
+.line-tag + .line-wrap.two{margin-top:4px}
 .rec .pcat{font-family:var(--type);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
 .rec .projs + .pcat{margin-top:34px}
 .pr .cap>span{-webkit-line-clamp:3!important}
@@ -354,12 +358,20 @@ body.dark-red #spot{background:radial-gradient(ellipse 60% 45% at 50% -6%,rgba(1
 .rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:rgba(251,244,230,.25) transparent;cursor:grab;scroll-snap-type:x proximity;padding-bottom:14px}
 .rail.grab{cursor:grabbing;scroll-snap-type:none}
 .rail.grab .hang{pointer-events:none}
-.track{--rowh:clamp(170px,26vh,280px);display:flex;align-items:flex-start;gap:clamp(22px,2.4vw,40px);width:max-content;min-width:100%;padding:44px clamp(16px,3vw,40px) 30px;
+.track{--rowh:clamp(170px,26vh,280px);display:flex;align-items:flex-start;gap:clamp(22px,2.4vw,40px);width:max-content;min-width:100%;padding:44px clamp(16px,3vw,40px) 78px;
   background:url(assets/img/cord.png) repeat-x 0 30px/298px 4.5px,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 38px/100% 3px no-repeat}
 .rail .hang{position:relative;left:auto;top:auto;flex:none;scroll-snap-align:center;transform-origin:50% -12px;width:calc(var(--rowh) * var(--ar) * 1.12)}
 .rail .hang .pr{margin-top:calc(48px + var(--jaw,0px));padding:5.5% 5.5% 9%}
 .rail .hang .pr .img{aspect-ratio:var(--ar)}
 .rail .hang .clip{top:-18.5px}
+.shot-cap{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);width:max-content;max-width:min(320px,calc(100% + 60px));text-align:center;font-size:14px;line-height:1.35;color:var(--cream);opacity:0;transition:opacity .35s var(--ease),transform .35s var(--ease);pointer-events:none;padding:6px 18px 10px;text-shadow:0 0 12px rgba(255,214,150,.55)}
+.shot-cap::before{content:"";position:absolute;left:50%;top:-14px;width:150%;height:150%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 45% at 50% 35%,rgba(255,214,150,.30),rgba(255,190,120,.10) 55%,transparent 75%);z-index:-1;filter:blur(2px)}
+.shot-cap .sc-t,.shot-cap .sc-c{display:block}.shot-cap .sc-c{font-size:12px;color:var(--cream-2)}
+.hang.shot:hover .shot-cap,.hang.shot:focus-visible .shot-cap{opacity:1;transform:translate(-50%,10px)}
+@media (hover:none){.shot-cap{opacity:.92}}
+.back{position:relative;z-index:3;padding:10px 16px 10px 0;margin:-10px 0}
+.rtitle{pointer-events:none}
+.secnav a{padding:12px 4px}
 .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(10,7,5,.55);border:1px solid rgba(255,255,255,.5);color:#fff;display:grid!important;place-items:center;z-index:4;backdrop-filter:blur(4px)}
 .play svg{width:24px;height:24px;margin-left:3px}
 /* full-screen viewer */
@@ -390,7 +402,7 @@ body.dark-red #spot{background:radial-gradient(ellipse 60% 45% at 50% -6%,rgba(1
   <nav aria-label="Site">
     <button type="button" id="rewind" aria-label="Rewind to the film canister"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-3px;margin-right:6px"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg><span class="rw-t">Rewind</span></button>
     <a href="#recruiter" id="recLink">Recruiter<span class="xl"> view</span></a>
-    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
     <a class="hide-m" href="https://www.linkedin.com/in/catherine-tsang-b8b201280/" target="_blank" rel="noopener">LinkedIn</a>
     <button class="snd" type="button" data-snd aria-label="Turn sound off"></button>
   </nav>
@@ -440,7 +452,7 @@ const SECTIONS=[
   {key:"experience",label:"Experience",c:"mustard",photo:"assets/photo/line/digital-03.jpg"},
   {key:"projects",label:"Projects",c:"teal",photo:"assets/photo/line/film-03.jpg"},
   {key:"photography",label:"Photography",c:"orange",photo:"assets/photo/line/film-01.jpg"},
-  {key:"resume",label:"Resume",c:"green",photo:"assets/photo/line/digital-06.jpg",href:"assets/resume.pdf"},
+  {key:"resume",label:"Resume",c:"green",photo:"assets/photo/line/digital-06.jpg",href:"resume.pdf"},
   {key:"contact",label:"Contact",c:"pink",photo:"assets/photo/line/film-04.jpg"}
 ];
 /* Photography prints. Add photo:"assets/photos/1.jpg" to each */
@@ -453,31 +465,52 @@ const GALLERY=[
   "items": [
    {
     "src": "ap-01.jpg",
-    "ar": 1.7778
+    "ar": 1.7778,
+    "t": "The exploration of youth in solitude - 1",
+    "y": "2023–2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "ap-07.jpg",
-    "ar": 1.4991
+    "ar": 1.4991,
+    "t": "The exploration of youth in solitude - 2",
+    "y": "2023–2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "ap-06.jpg",
-    "ar": 1.7778
+    "ar": 1.7778,
+    "t": "The exploration of youth in solitude - 3",
+    "y": "2023–2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "ap-02.jpg",
-    "ar": 1.7778
+    "ar": 1.7778,
+    "t": "The exploration of youth in solitude - 4",
+    "y": "2023–2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "ap-03.jpg",
-    "ar": 1.4991
+    "ar": 1.4991,
+    "t": "The exploration of youth in solitude - 5",
+    "y": "2023–2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "ap-04.jpg",
-    "ar": 1.4991
+    "ar": 1.4991,
+    "t": "The exploration of youth in solitude - 6",
+    "y": "2023–2024",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "ap-05.jpg",
-    "ar": 1.7778
+    "ar": 1.7778,
+    "t": "The exploration of youth in solitude - 7",
+    "y": "2023–2024",
+    "cam": "Sony a6000"
    }
   ]
  },
@@ -488,35 +521,59 @@ const GALLERY=[
   "items": [
    {
     "src": "digital-05.jpg",
-    "ar": 1.5
+    "ar": 1.5,
+    "t": "Golden Gate Bridge",
+    "y": "2025",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "digital-03.jpg",
-    "ar": 1.5
+    "ar": 1.5,
+    "t": "Golden Gate Glow",
+    "y": "2025",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "digital-01.jpg",
-    "ar": 0.6667
+    "ar": 0.6667,
+    "t": "345",
+    "y": "2026",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "digital-04.jpg",
-    "ar": 0.6667
+    "ar": 0.6667,
+    "t": "Stuytown Snow Stomp",
+    "y": "2026",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "digital-06.jpg",
-    "ar": 1.5
+    "ar": 1.5,
+    "t": "Handfuls",
+    "y": "2026",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "digital-08.jpg",
-    "ar": 0.6667
+    "ar": 0.6667,
+    "t": "Central Park Skier?",
+    "y": "2026",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "digital-07.jpg",
-    "ar": 0.6667
+    "ar": 0.6667,
+    "t": "A green disk",
+    "y": "2026",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "digital-09.jpg",
-    "ar": 0.6667
+    "ar": 0.6667,
+    "t": "Big Yellow Taxi",
+    "y": "2026",
+    "cam": "Canon PowerShot G7 X Mark II"
    }
   ]
  },
@@ -527,23 +584,38 @@ const GALLERY=[
   "items": [
    {
     "src": "film-05.jpg",
-    "ar": 1.5084
+    "ar": 1.5084,
+    "t": "Half Moon Bay Crescent Coast",
+    "y": "2026",
+    "cam": "Nikon F5 · Fujifilm 400 35mm film"
    },
    {
     "src": "film-03.jpg",
-    "ar": 1.5084
+    "ar": 1.5084,
+    "t": "Sausalito Sails",
+    "y": "2026",
+    "cam": "Nikon F5 · Fujifilm 400 35mm film"
    },
    {
     "src": "film-01.jpg",
-    "ar": 1.5084
+    "ar": 1.5084,
+    "t": "A Rare Beach Day in SF",
+    "y": "2026",
+    "cam": "Nikon F5 · Fujifilm 400 35mm film"
    },
    {
     "src": "film-04.jpg",
-    "ar": 1.5084
+    "ar": 1.5084,
+    "t": "Idleness",
+    "y": "2026",
+    "cam": "Nikon F5 · Fujifilm 400 35mm film"
    },
    {
     "src": "film-02.jpg",
-    "ar": 1.5084
+    "ar": 1.5084,
+    "t": "Little Seagull",
+    "y": "2026",
+    "cam": "Nikon F5 · Fujifilm 400 35mm film"
    }
   ]
  },
@@ -554,15 +626,24 @@ const GALLERY=[
   "items": [
    {
     "src": "video-01",
-    "ar": 1.3333
+    "ar": 1.3333,
+    "t": "Central Park Fall, Green Foliage",
+    "y": "2026",
+    "cam": "Kodak EasyShare M863"
    },
    {
     "src": "video-02",
-    "ar": 1.7763
+    "ar": 1.7763,
+    "t": "A Love Letter to California",
+    "y": "2026",
+    "cam": "Canon PowerShot G7 X Mark II"
    },
    {
     "src": "video-03",
-    "ar": 1.3333
+    "ar": 1.3333,
+    "t": "Central Park Fall, Warm Foliage",
+    "y": "2026",
+    "cam": "Kodak EasyShare M863"
    }
   ]
  },
@@ -573,27 +654,45 @@ const GALLERY=[
   "items": [
    {
     "src": "sports-01.jpg",
-    "ar": 1.4991
+    "ar": 1.4991,
+    "t": "Packed Push",
+    "y": "2023",
+    "cam": "Sony a6000"
    },
    {
     "src": "sports-02.jpg",
-    "ar": 1.4991
+    "ar": 1.4991,
+    "t": "Sandwich",
+    "y": "2023",
+    "cam": "Sony a6000"
    },
    {
     "src": "sports-03.jpg",
-    "ar": 1.5002
+    "ar": 1.5002,
+    "t": "High School Spirit",
+    "y": "2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "sports-04.jpg",
-    "ar": 0.6666
+    "ar": 0.6666,
+    "t": "SHC Girls Basketball - 1",
+    "y": "2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "sports-05.jpg",
-    "ar": 0.6667
+    "ar": 0.6667,
+    "t": "SHC Girls Basketball - 2",
+    "y": "2024",
+    "cam": "Sony a6000"
    },
    {
     "src": "sports-06.jpg",
-    "ar": 0.6667
+    "ar": 0.6667,
+    "t": "SHC Girls Basketball - 3",
+    "y": "2024",
+    "cam": "Sony a6000"
    }
   ]
  }
@@ -623,7 +722,7 @@ const EXP = [
       "Collaborated with fellow interns in a design competition, winning 1st place with a proposed solution for mitigating graffiti vandalism in SF"]}
   ]},
   {g:"Leadership", items:[
-    {org:"NYU Beta Alpha Psi, PM&amp;T", short:"BAP PM&amp;T", role:"Workshop Fellow", when:"Fall 2026", where:"New York", c:"#C98B7E", b:[
+    {org:"NYU Beta Alpha Psi, PM&amp;T", logo:"bap", short:"BAP PM&amp;T", role:"Workshop Fellow", when:"Sep – Dec 2026", where:"New York", c:"#C98B7E", b:[
       "Researched and scoped friction in Beta Alpha Psi’s Mentoring Committee, interviewing committee members to map about 19 hours of hand matching per rush",
       "Helped ideate, design and build Mentoring Hub, a working committee site and member site that assign coffee chats and big–little pairings in one click",
       "Presented findings and the working site to BAP leadership; the committee will run its Spring 2027 rush on it"]},
@@ -647,43 +746,43 @@ const PCATS = [{k:"product",t:"Product"},{k:"strategy",t:"Marketing, strategy &a
 const PROJECTS = [
   {key:"harbor", cat:"product", logo:"harbor", logo2:"yc", short:"Harbor Training Modules", title:"Training sandboxes for clinical research", kind:"Harbor AI (Y Combinator, Spring 2026), product internship, summer 2026", r:"2deg",
    frames:[{img:W("hb-tour")},{img:W("hb-form")},{t:"stat",c:"teal",n:"130+",s:"users trained"},{t:"stat",c:"mustard",n:"580+",s:"monthly page viewers"}], cover:W("hb-form"),
-   body:["Harbor builds an AI-native platform for clinical research. I adapted its production code with Claude Code into two Electronic Data Capture practice sandboxes, one for clinical research coordinators and one for clinical research assistants, used as modules in the Clinical Research Learning Network curriculum.","I scoped and prioritized feature requests in walkthroughs with Harbor’s CEO and CRLN’s founder, then shipped across three iterations."],
-   out:["Two live sandboxes with guided, click-along tutorials","130+ users reached","580+ monthly page viewers in the CRLN curriculum"],
+   body:["Harbor builds an AI-native platform for clinical research. As a product intern, I turned its production code into two hands-on practice sandboxes for clinical research coordinators and assistants, now used in the Clinical Research Learning Network curriculum, scoping features with Harbor’s CEO and CRLN’s founder and shipping across three iterations."],
+   out:["Shipped two live sandboxes with guided tutorials", "Reached 130+ users and 580+ monthly page viewers"],
    links:[["Try the assistant sandbox","https://crln-learn-cra.runharbor.xyz/"],["Try the coordinator sandbox","https://crln-learn-crc.runharbor.xyz/capture/subjects"],["Read the launch post","https://runharbor.com/blog/2026-08-06-crln-and-harbor-launch-hands-on-edc-practice"]]},
-  {key:"spareplate", cat:"product", short:"Spare Plate", title:"Spare Plate: tonight’s extra food, rescued before it spoils", kind:"Independent product concept and prototype, fall 2026", r:"-1deg",
+  {key:"spareplate", cat:"product", short:"Spare Plate", title:"Spare Plate: tonight’s extra food, rescued before it spoils", kind:"Concept and clickable prototype, fall 2026", r:"-1deg",
    frames:[{img:W("sp1")},{img:W("sp2")},{img:W("sp4")},{img:W("sp6")},{img:W("sp8")}], cover:W("sp5"),
-   body:["I care about food tech and sustainability, and I wanted to design something that puts technology to work for social impact. In the U.S., about 29% of the food supply goes unsold or uneaten and most of that surplus is wasted, while 1 in 7 Americans is food insecure. Restaurants have extra food at closing, but pantries usually hear about it too late, through phone calls and texts at 10 PM.","Spare Plate is a free app where NYC restaurants post surplus food in under 30 seconds, only the pantries it fits get notified and claim it first come, first served, and rescue partners like NY Common Pantry’s food rescue team handle the pickup. I designed the flows for all three users, prototyped them as a clickable app, and wrote the pitch: trust and safety rules against hoarding and no-shows, and a model that stays free through tax receipts, restaurant-group reporting and grants."],
-   out:["A clickable prototype for restaurants, pantries and rescue drivers","Posting a donation takes under 30 seconds","Late-night food held cold for an 8–11 AM pickup that fits daytime drivers","Pilot plan: one neighborhood, measure, then grow borough by borough"],
+   body:["A concept for a free app that connects NYC restaurants’ extra food with food pantries, shown here as a clickable prototype. I care about food tech and sustainability, so I designed a way for a restaurant to post surplus food in under 30 seconds, notify only the pantries it fits, and hand off pickup to food rescue partners, then wrote the pitch for how it could run."],
+   out:["Designed and prototyped flows for restaurants, pantries and rescue drivers", "Wrote the pitch deck: problem research, trust and safety rules and a model to keep it free"],
    links:[["Try the prototype","https://spareplate.catherinetsang.com"],["View the deck","assets/docs/Spare_Plate_Deck.pdf"]]},
-  {key:"bap", cat:"product", short:"BAP Mentoring Hub", title:"Mentoring Hub: matching bigs and littles in minutes", kind:"Product workshop, NYU Beta Alpha Psi PM&amp;T, fall 2026", r:"2deg",
-   frames:[{img:W("bap-okrs")},{img:W("bap-next")},{t:"stat",c:"teal",n:"~19 hrs",s:"of hand matching per rush, now minutes"},{t:"stat",c:"mustard",n:"Spring 2027",s:"full rollout"}], cover:W("bap-vision"),
-   body:["As a PM&amp;T Workshop Fellow, I researched where NYU Beta Alpha Psi’s Mentoring Committee was losing time. Through interviews with committee members, we found that what makes a good big–little match was never recorded in one place, so the committee rebuilt it by hand in spreadsheets at every stage of rush: about 19 hours of matching each cycle.","My team scoped the problem and designed and built Mentoring Hub: a committee site that sorts form responses, plans Meet the Mentors and Bonding with the Bigs, and assigns coffee chats and final pairings in one click, plus a member site where candidates and bigs explore their matches. We presented our findings and the working site to BAP leadership, and it will run the Spring 2027 rush."],
-   out:["Interviews with Mentoring Committee members to map the friction","Two working sites: the committee hub and the member site","Every match explains itself, and the committee can override it","Rolling out for the Spring 2027 rush"],
-   links:[["Try the prototype","https://spontaneous-brioche-8ccb65.netlify.app/"]]},
+  {key:"bap", logo:"bap", cat:"product", short:"BAP Mentoring Hub", title:"Mentoring Hub: matching bigs and littles in minutes", kind:"Workshop project, Beta Alpha Psi PM&amp;T, Sep – Dec 2026", r:"2deg",
+   frames:[{img:W("bap-s8")},{img:W("bap-s11")},{img:W("bap-s12")},{t:"stat",c:"teal",n:"~19 hrs",s:"of hand matching per rush, now minutes"}], cover:W("bap-s1"),
+   body:["As a Workshop Fellow, I researched where Beta Alpha Psi’s Mentoring Committee was losing time, interviewing committee members to map how bigs and littles get matched. My team then designed and built Mentoring Hub, a committee site and member site that keep every form, match and update in one place, and presented it to BAP leadership; it will be implemented for the Spring 2027 rush."],
+   out:["Interviewed Mentoring Committee members to pinpoint the friction", "Built two working sites: a committee hub and a member site", "Being implemented for the Spring 2027 rush"],
+   links:[["Try the prototype", "https://spontaneous-brioche-8ccb65.netlify.app/"], ["View the deck", "assets/docs/BAP_Mentoring_Hub_Deck.pdf"]]},
   {key:"tgtg", cat:"product", logo:"pmclub", short:"Too Good To Go: PM Case Study", title:"Feature Prototype for Too Good To Go", kind:"Product case study, NYU Product Management Club, spring 2026", r:"-2deg",
    frames:[{img:W("tg16")},{img:W("tg7")},{img:W("tg10")},{img:W("tg15")},{img:W("tg18")}], cover:W("tg14"),
-   body:["Too Good To Go sells surprise bags of surplus restaurant food. Over a 10-week program I interviewed seven users and found that the surprise, the app’s main selling point, was also its biggest source of distrust: people didn’t want a total gamble.","My proposal was a public comment section on each restaurant’s surprise bags, so buyers can see what they actually received beyond a star rating. I scoped an MVP, prototyped the feature, and pitched it to product manager judges."],
-   out:["Seven user interviews that surfaced seven pain points","MVP: an externally monitored forum with a small set of restaurants","Target: 30% more repeat purchases among comment viewers within three months"], links:[["View the deck","assets/docs/Too_Good_To_Go_PM_Case_Study.pdf"]]},
+   body:["Too Good To Go sells surprise bags of surplus restaurant food. Over a 10-week program, I interviewed seven users, found that the surprise was also the biggest source of distrust, and proposed a public comment section on each restaurant’s bags; I scoped an MVP, prototyped the feature and pitched it to product manager judges."],
+   out:["Ran seven user interviews to find the pain points", "Scoped an MVP and built a clickable prototype", "Pitched to product manager judges"], links:[["Try the prototype", "https://tgtgprototype.catherinetsang.com"], ["View the deck", "assets/docs/Too_Good_To_Go_PM_Case_Study.pdf"]]},
   {key:"hecate", cat:"product", logo:"pmclub", short:"Salesforce Case Competition", title:"Hecate: keeping Salesforce central as the dashboard disappears", kind:"Product case competition, NYU Product Management Club × Salesforce, spring 2026", r:"1deg",
    frames:[{img:W("hc5")},{img:W("hc7")},{img:W("hc8")},{img:W("hc10")}], cover:W("hc1"),
-   body:["Salesforce set the prompt: as companies build their own AI tools and stop logging into CRM dashboards, how does Salesforce stay the central system of intelligence? With three teammates, I focused on mid-market companies, which are big enough to need a CRM but rarely have dedicated Salesforce support, and are being offered cheaper AI-built alternatives.","We proposed Hecate, an AI layer that works across Salesforce products and partner apps like Slack. It surfaces deal insights as they happen, writes key updates back to the CRM in one tap with the user’s approval, and recommends next steps, so the data stays clean without anyone opening a dashboard. We pitched it live at Salesforce Tower to product manager judges."],
-   out:["A typical deal-status lookup cut from 55+ minutes to under 3 in our side-by-side walkthrough","KPIs: 2% lower month-over-month churn over six months, 20% more data input from mid-market companies, 20% fewer taps per task","Presented at Salesforce Tower in New York"], links:[["View the deck","assets/docs/Hecate_Salesforce_Case_Competition.pdf"]]},
+   body:["Salesforce asked how it stays central as companies build their own AI tools and stop opening CRM dashboards. With three teammates, I focused on mid-market companies and proposed Hecate, an AI layer across Salesforce and apps like Slack that surfaces deal insights and writes updates back to the CRM in one tap, then pitched it live at Salesforce Tower."],
+   out:["Defined the target user and their pain points", "Designed the product, its success metrics and a rollout plan", "Presented at Salesforce Tower in New York"], links:[["View the deck","assets/docs/Hecate_Salesforce_Case_Competition.pdf"]]},
   {key:"cpf", cat:"strategy", short:"Chelsea Piers Fitness Marketing Plan", title:"Chelsea Piers Fitness: work hard, play harder together", kind:"Team marketing plan, Intro to Marketing, NYU Stern, fall 2026", r:"1deg",
-   frames:[{img:W("cpf9")},{img:W("cpf14")},{img:W("cpf19")},{img:W("cpf22")},{img:W("cpf24")}], cover:W("cpf1"),
-   body:["Our client question: should Chelsea Piers Fitness lean into the Chelsea Piers heritage, or compete as a standalone luxury brand? With Angela Fang and Veyd Trivedi, I recommended dropping the heritage and repositioning CPF around disciplined hedonism: a luxury gym where single New Yorkers aged 21 to 44 work out and meet each other.","We built the case from MRI-Simmons, Mintel and IBISWorld data and a tour of CPF Flatiron. Our segment is about 2.5 times as likely as the average adult to use dating apps and twice as likely to go out to bars and clubs, and singles already choose Equinox. We proposed two activations, members-only wellness raves and a Valentine’s Day Meet Cutes × CPF photobooth, backed by a budget, break-even math and three forecasts."],
-   out:["Each member is worth about $13,600 in lifetime value","Six raves pay for themselves if 150 regulars stay about 3 weeks longer","Meet Cutes’ reach could bring in about 186 new members a month"],
+   frames:[{img:W("cpf13")},{img:W("cpf9")},{img:W("cpf19")},{img:W("cpf21")},{img:W("cpf26")}], cover:W("cpf1"),
+   body:["Our client asked whether Chelsea Piers Fitness should lean into the Chelsea Piers heritage or stand alone as a luxury brand. My team recommended repositioning it around disciplined hedonism, a luxury gym where single New Yorkers work out and find community, and built a marketing plan to launch it."],
+   out:["Conducted customer research online and in person, from consumer data to a club tour", "Designed events rooted in disciplined hedonism, like members-only wellness raves", "Planned a collaboration with Meet Cutes NYC to reach new members", "Built the budget and forecasts behind the plan"],
    links:[["View the deck","https://www.canva.com/design/DAHcVBy4-vQ/view"]]},
   {key:"bobst", cat:"strategy", short:"Bobst Wellness Cafe", title:"Bobst Wellness Cafe", kind:"Team proposal, NYU Stern Social Impact Fellows, built around UN Sustainable Development Goal 3", r:"3deg",
    frames:[{img:W("bo5-photo")},{img:W("bo6-photo")},{img:W("bo7")},{img:W("bo13")}], cover:W("bo6-photo"),
-   body:["As part of NYU Stern’s Social Impact Fellows program, my team of five proposed turning the vending area on Bobst Library’s lower level into a student wellness cafe: healthier snacks and teas on Dining Dollars, and a corner of QR-linked meditations and study resources.","We surveyed 70 students and pitched the idea to Bobst’s Director of Budget and Finance and the Libraries’ Chief of Staff. Their feedback pointed us toward a healthier-vending pilot first."],
-   out:["Won 1st place in the Social Impact Fellows program","70 student survey responses","51.5% said Bobst doesn’t help lower their stress","Feedback from two library leaders shaped the next step"], links:[["View the deck","assets/docs/Bobst_Wellness_Cafe_Deck.pdf"]]},
+   body:["In NYU Stern’s Social Impact Fellows program, my team of five proposed turning Bobst Library’s lower-level vending area into a student wellness cafe with healthier snacks and a meditation and study corner. We surveyed 70 students and pitched the idea to library leadership, whose feedback pointed us toward a healthier-vending pilot first."],
+   out:["Won 1st place in the Social Impact Fellows program", "Surveyed 70 students", "Pitched to Bobst Library leadership"], links:[["View the deck","assets/docs/Bobst_Wellness_Cafe_Deck.pdf"]]},
   {key:"aav", cat:"strategy", short:"Asian American Voices Corporate Giving Analysis", title:"Corporate giving in a shifting landscape", kind:"Independent research, Asian American Voices Foundation, summer 2026", r:"-1deg",
    frames:[{img:W("av1")},{img:W("av3")},{img:W("av10")},{img:W("av12")}], cover:W("av3"),
-   body:["As an operations intern, I asked whether the move away from DEI branding has changed how companies give to local nonprofits. I reached out to 30+ Bay Area companies and spoke with professionals across 5+ industries.","Local giving has largely held steady while the language around it shifted to “community impact,” and employee resource groups favor direct-service causes and event tickets. I recommended AAV host and attend more galas and events, and consider a student scholarship."],
-   out:["30+ companies contacted, 25% response rate","Conversations across 5+ industries","Recommendations shared with AAV’s team"], links:[["View the deck","assets/docs/AAV_Corporate_Giving_Research.pdf"]]},
+   body:["As an operations intern, I researched whether the move away from DEI branding has changed how companies give to local nonprofits, reaching out to 30+ Bay Area companies across 5+ industries. I found that local giving has largely held steady under new “community impact” language, and recommended ways for AAV to engage corporate donors."],
+   out:["Contacted 30+ companies across 5+ industries", "Shared recommendations with AAV’s team"], links:[["View the deck","assets/docs/AAV_Corporate_Giving_Research.pdf"]]},
   {key:"blankst", cat:"strategy", logo:"givc", short:"Blank Street Company Overview", title:"Blank Street and the venture capital behind it", kind:"Company presentation, NYU Girls Into Venture Capital, spring 2026", r:"2deg",
    frames:[{img:W("bs04")},{img:W("bs05")},{img:W("bs06")}], cover:W("bs01"),
-   body:["As a Girls Into VC fellow, I researched a company and its connection to venture capital, then presented it to the fellowship. I chose Blank Street, the coffee chain founded in Brooklyn in 2020, and designed the deck myself.","It covers how Blank Street grew to about 90 locations with small, automated stores, why investors backed it through a Series B, the critiques it faces from independent coffee shops and its own workers, and what could come next."],
+   body:["As a Girls Into VC fellow, I researched Blank Street, the coffee chain founded in Brooklyn in 2020, and its venture backing, then designed and presented a deck on how it grew, why investors bet on it, the critiques it faces and what could come next."],
    out:["Designed the full 10-slide deck in Figma","Presented to the NYU Girls Into VC fellowship"], links:[["View the deck","assets/docs/GIVC_Blank_Street.pdf"]]},
   {key:"givc", cat:"strategy", logo:"givc", short:"Blackbird Labs: Substack Article", title:"Blackbird: the future of eating out", kind:"Article, NYU Girls Into Venture Capital, spring 2026", r:"-2deg",
    frames:[{t:"prop",c:"teal",icon:"clip",s:"Published by NYU Girls Into VC"},{t:"prop",c:"pink",icon:"receipt",s:"Restaurant memberships and loyalty"},{t:"title",c:"red",h:"“The future of eating out”"},{t:"stamp",c:"cream",h:"Read the article"}], cover:W("blackbird"),
@@ -867,10 +966,11 @@ const logoImg=(it,ar,dev)=>`<span class="img logoimg${dev?" develop":""}" style=
 const lines={
   projects:()=>{ const mx=Math.max(...PCATS.map(c=>PROJECTS.filter(p=>p.cat===c.k).length));
     return PCATS.map(c=>{ const st=PROJECTS.findIndex(p=>p.cat===c.k), it=PROJECTS.filter(p=>p.cat===c.k).map(p=>({inner:printImg(p.cover||(p.frames.find(f=>f.img)||{}).img,"teal","16/9")+`<span class="cap"><span>${p.short}</span></span>`}));
-      return `<p class="line-tag"><span>${c.t}</span></p>`+hangLine(it,"projects",st,"two",mx); }).join(""); },
+      return `<p class="line-tag"><span class="lt"><i class="tack" aria-hidden="true"></i>${c.t}</span></p>`+hangLine(it,"projects",st,"two",mx); }).join(""); },
   experience:()=>{ let st=0; const mx=Math.max(...EXP.map(g=>g.items.length)); return EXP.map(g=>{ const h=hangLine(g.items.map(it=>({inner:logoImg(it,"1/1")+`<span class="cap"><span>${it.short}</span></span>`})),"experience",st,"two",mx); st+=g.items.length; return h; }).join(""); },
   photography:()=>shelves()
 };
+const shotLine=(g,it)=>`${g.kind==="video"?"Shot and edited":"Shot"} ${it.y}`;
 function shelves(){
   const right=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`;
   return `<div class="shelves">${GALLERY.map((g,gi)=>`<section class="shelf" aria-label="${g.title}">
@@ -878,8 +978,8 @@ function shelves(){
     ${g.items.length>3?`<span class="shelf-nav"><button type="button" class="sbtn" data-scroll="-1" aria-label="Scroll ${g.title} left">${left}</button><button type="button" class="sbtn" data-scroll="1" aria-label="Scroll ${g.title} right">${right}</button></span>`:""}</header>
    <div class="rail"><div class="track">${g.items.map((it,i)=>{
      const img = g.kind==="video" ? `assets/video/${it.src}.jpg` : `assets/photo/line/${it.src}`;
-     return `<button class="hang shot" type="button" data-k="photo" data-g="${gi}" data-i="${i}" style="--ar:${it.ar};--jaw:${[0,7,-5,9,3,-7,5,-2][(i+gi*3)%8]}px;--a:${[-1.2,1,-.8,1.1,-1,.9][(i+gi)%6]}deg;--d:${5+(i+gi)%3}s;--dl:-${(i*.6).toFixed(1)}s" aria-label="${g.title} ${i+1}${g.kind==="video"?", video":""}">
-      <img class="clip" src="assets/img/clip.png" alt="" draggable="false"><span class="pr"><span class="img"><img src="${img}" alt="" ${i>3?'loading="lazy"':""} decoding="async" draggable="false">${g.kind==="video"?`<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>`:""}</span></span></button>`}).join("")}</div></div></section>`).join("")}</div>`;
+     return `<button class="hang shot" type="button" data-k="photo" data-g="${gi}" data-i="${i}" style="--ar:${it.ar};--jaw:${[0,7,-5,9,3,-7,5,-2][(i+gi*3)%8]}px;--a:${[-1.2,1,-.8,1.1,-1,.9][(i+gi)%6]}deg;--d:${5+(i+gi)%3}s;--dl:-${(i*.6).toFixed(1)}s" aria-label="${it.t}, ${shotLine(g,it).toLowerCase()} on ${it.cam}${g.kind==="video"?", video":""}">
+      <img class="clip" src="assets/img/clip.png" alt="" draggable="false"><span class="pr"><span class="img"><img src="${img}" alt="" ${i>3?'loading="lazy"':""} decoding="async" draggable="false">${g.kind==="video"?`<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>`:""}</span></span><span class="shot-cap"><span class="sc-t">${it.t}; ${shotLine(g,it).toLowerCase()}</span><span class="sc-c">${it.cam}</span></span></button>`}).join("")}</div></div></section>`).join("")}</div>`;
 }
 const TITLES={projects:"Projects",experience:"Experience",photography:"Photography",about:"About me",contact:"Contact"};
 let curRoom=null;
@@ -900,7 +1000,7 @@ function openRoom(key){ curRoom=key; if(typeof introsw!=='undefined'){ introsw.h
     <p class="bio-cta"><a href="#contact">Contact me</a></p></div></div>`;
   if(key==="contact") body=`<div class="split ccard-split"><div class="ccard"><div class="cphoto"><img src="assets/img/contact.jpg" alt="Golden Gate Bridge at golden hour, photographed by Catherine"><div class="cname"><h3>Catherine Tsang</h3><p>Finance and marketing, NYU Stern</p></div></div>
       <div class="clinks"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/catherine-tsang</a></div></div>
-    <div class="prose"><h2>Reach out!</h2><p>I’m always happy to hear about new job and learning opportunities, community work, or just to chat!</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="mailto:${EMAIL}">Email me</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ${ext}</a><a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume ${ext}</a></div></div></div>`;
+    <div class="prose"><h2>Reach out!</h2><p>I’m always happy to hear about new job and learning opportunities, community work, or just to chat!</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="mailto:${EMAIL}">Email me</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ${ext}</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume ${ext}</a></div></div></div>`;
   const ORD=["about","experience","projects","photography","contact"], oi=ORD.indexOf(key);
   const snav = key==="about"||oi<0 ? "" : `<nav class="secnav" aria-label="Sections">${oi>0?`<a class="prev" href="#${ORD[oi-1]}">‹&nbsp; ${TITLES[ORD[oi-1]]}</a>`:""}${oi<ORD.length-1?`<a class="next" href="#${ORD[oi+1]}">${TITLES[ORD[oi+1]]} &nbsp;›</a>`:""}</nav>`;
   room.innerHTML=`<div class="rhead"><div>${backStrip}<h2 class="rtitle" tabindex="-1">${TITLES[key]}</h2></div></div>${body}${snav}`;
@@ -960,12 +1060,12 @@ function lbRender(){
   const g=GALLERY[LBg], it=g.items[LBi], m=lb.querySelector(".lb-media"), tok=++lbTok;
   lb.querySelector(".lb-sec").textContent=g.title;
   lb.querySelector(".lb-n").textContent=`${LBi+1} / ${g.items.length}`;
-  lb.querySelector(".lb-t").textContent=it.title||""; lb.querySelector(".lb-d").textContent=it.note||"";
+  lb.querySelector(".lb-t").textContent=it.t||""; lb.querySelector(".lb-d").textContent=it.t?`${shotLine(g,it)} · ${it.cam}`:"";
   const old=m.querySelector("video"); if(old) old.pause();
   const build=()=>{ if(tok!==lbTok) return;
     const html='<span class="lb-frame lb-in">' + (g.kind==="video"
       ? `<video src="assets/video/${it.src}.mp4" poster="assets/video/${it.src}.jpg" controls autoplay playsinline style="aspect-ratio:${it.ar}"></video>`
-      : `<img src="assets/photo/full/${it.src}" alt="${g.title}, ${LBi+1} of ${g.items.length}" style="aspect-ratio:${it.ar}">`) + '</span>';
+      : `<img src="assets/photo/full/${it.src}" alt="${it.t||g.title}" style="aspect-ratio:${it.ar}">`) + '</span>';
     m.innerHTML=html; requestAnimationFrame(()=>{ const f=m.querySelector(".lb-frame"); if(f) f.classList.remove("lb-in"); });
   };
   const pic=lbPre(LBg,LBi);
@@ -976,7 +1076,7 @@ function lbRender(){
 function openLB(g,i){ LBg=g; LBi=i; lbReturn=document.activeElement; lb.hidden=false; document.body.style.overflow="hidden"; lbRender(); requestAnimationFrame(()=>lb.classList.add("on")); lb.querySelector(".lb-close").focus(); }
 function closeLB(){ const v=lb.querySelector("video"); if(v) v.pause(); lb.classList.remove("on"); document.body.style.overflow=""; setTimeout(()=>{lb.hidden=true; lb.querySelector(".lb-media").innerHTML="";},250); if(lbReturn) lbReturn.focus(); }
 function stepLB(d){ const n=GALLERY[LBg].items.length; LBi=(LBi+d+n)%n; S.tick(.1); lbRender(); }
-lb.addEventListener("click",e=>{ if(e.target.closest(".lb-close")||e.target===lb||e.target.classList.contains("lb-stage")||e.target.classList.contains("lb-media")) return closeLB(); if(e.target.closest(".lb-prev")) return stepLB(-1); if(e.target.closest(".lb-next")) return stepLB(1); });
+lb.addEventListener("click",e=>{ if(e.target.closest(".lb-prev")) return stepLB(-1); if(e.target.closest(".lb-next")) return stepLB(1); if(e.target.closest(".lb-close")||!e.target.closest(".lb-frame")) return closeLB(); });
 addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape"){e.stopImmediatePropagation();closeLB();} if(e.key==="ArrowRight") stepLB(1); if(e.key==="ArrowLeft") stepLB(-1); },true);
 let lbX=null; lb.addEventListener("touchstart",e=>{lbX=e.touches[0].clientX},{passive:true}); lb.addEventListener("touchend",e=>{ if(lbX===null) return; const d=e.changedTouches[0].clientX-lbX; if(Math.abs(d)>50) stepLB(d<0?1:-1); lbX=null; });
 
@@ -986,7 +1086,7 @@ function recruiter(){ showHint(false);
   document.getElementById("top").classList.add("on"); document.getElementById("skipbar").hidden=true; canHint(false); introsw.hidden=true; preClear(); window.scrollTo(0,0); document.title="Catherine Tsang · Recruiter view";
   document.getElementById("recIn").innerHTML=`
   <div class="rec-head"><img src="assets/headshot.jpg" alt="Catherine Tsang"><div><h1>Catherine Tsang</h1><p>NYU Stern student in finance and marketing, minor in public policy. Product Manager at Develop for Good; previously product at Harbor AI (YC).</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="mailto:${EMAIL}">${EMAIL}</a><a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume PDF ${ext}</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ${ext}</a></div></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="mailto:${EMAIL}">${EMAIL}</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume PDF ${ext}</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ${ext}</a></div></div></div>
   <section><h2>Projects</h2><div>${PCATS.map(c=>`<h3 class="pcat">${c.t}</h3><div class="projs">${PROJECTS.map((p,i)=>p.cat!==c.k?"":`<a class="proj" href="#projects" data-open="${i}"><div class="im">${p.cover?`<img src="${p.cover}" alt="">`:`<div style="height:100%;display:grid;place-items:center;background:${ph("teal")};color:#F2E7D3;text-transform:uppercase;text-align:center;padding:10%">${p.short}</div>`}</div><h3>${p.title}</h3><p>${p.kind}</p></a>`).join("")}</div>`).join("")}</div></section>
   ${EXP.map(g=>`<section><h2>${g.g}</h2><div>${g.items.map(it=>`<div class="job"><h3>${it.role}</h3><span class="w">${it.when}</span><p class="org">${it.org}, ${it.where}</p><ul>${it.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>`).join("")}
   <section><h2>Education</h2><div><div class="job"><h3>B.S. in Business, NYU Stern</h3><span class="w">2025 – 2029</span><p class="org">Concentrations in finance and marketing, minor in public policy and management</p></div></div></section>
