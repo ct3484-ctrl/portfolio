@@ -358,15 +358,15 @@ body.dark-red #spot{background:radial-gradient(ellipse 60% 45% at 50% -6%,rgba(1
 .rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:rgba(251,244,230,.25) transparent;cursor:grab;scroll-snap-type:x proximity;padding-bottom:14px}
 .rail.grab{cursor:grabbing;scroll-snap-type:none}
 .rail.grab .hang{pointer-events:none}
-.track{--rowh:clamp(170px,26vh,280px);display:flex;align-items:flex-start;gap:clamp(22px,2.4vw,40px);width:max-content;min-width:100%;padding:44px clamp(16px,3vw,40px) 78px;
+.track{--rowh:clamp(170px,26vh,280px);display:flex;align-items:flex-start;gap:clamp(22px,2.4vw,40px);width:max-content;min-width:100%;padding:44px clamp(16px,3vw,40px) 100px;
   background:url(assets/img/cord.png) repeat-x 0 30px/298px 4.5px,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 38px/100% 3px no-repeat}
 .rail .hang{position:relative;left:auto;top:auto;flex:none;scroll-snap-align:center;transform-origin:50% -12px;width:calc(var(--rowh) * var(--ar) * 1.12)}
 .rail .hang .pr{margin-top:calc(48px + var(--jaw,0px));padding:5.5% 5.5% 9%}
 .rail .hang .pr .img{aspect-ratio:var(--ar)}
 .rail .hang .clip{top:-18.5px}
-.shot-cap{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);width:max-content;max-width:min(320px,calc(100% + 60px));text-align:center;font-size:14px;line-height:1.35;color:var(--cream);opacity:0;transition:opacity .35s var(--ease),transform .35s var(--ease);pointer-events:none;padding:6px 18px 10px;text-shadow:0 0 12px rgba(255,214,150,.55)}
-.shot-cap::before{content:"";position:absolute;left:50%;top:-14px;width:150%;height:150%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 45% at 50% 35%,rgba(255,214,150,.30),rgba(255,190,120,.10) 55%,transparent 75%);z-index:-1;filter:blur(2px)}
-.shot-cap .sc-t,.shot-cap .sc-c{display:block}.shot-cap .sc-c{font-size:12px;color:var(--cream-2)}
+.shot-cap{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);width:max-content;max-width:min(320px,calc(100% + 60px));text-align:center;font-size:14px;line-height:1.35;color:var(--cream);opacity:0;transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none;padding:8px 18px 12px;text-shadow:0 0 14px rgba(255,226,180,.18)}
+.shot-cap::before{content:"";position:absolute;left:50%;top:50%;width:170px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,232,196,.15) 0%,rgba(255,226,186,.09) 35%,rgba(255,220,176,.035) 65%,transparent 100%);z-index:-1;filter:blur(8px)}
+.shot-cap .sc-t,.shot-cap .sc-c{display:block}.shot-cap .sc-t i{font-style:italic}.shot-cap .sc-c{font-size:12px;color:var(--cream-2)}
 .hang.shot:hover .shot-cap,.hang.shot:focus-visible .shot-cap{opacity:1;transform:translate(-50%,10px)}
 @media (hover:none){.shot-cap{opacity:.92}}
 .back{position:relative;z-index:3;padding:10px 16px 10px 0;margin:-10px 0}
@@ -722,16 +722,16 @@ const EXP = [
       "Collaborated with fellow interns in a design competition, winning 1st place with a proposed solution for mitigating graffiti vandalism in SF"]}
   ]},
   {g:"Leadership", items:[
-    {org:"NYU Beta Alpha Psi, PM&amp;T", logo:"bap", short:"BAP PM&amp;T", role:"Workshop Fellow", when:"Sep – Dec 2026", where:"New York", c:"#C98B7E", b:[
-      "Researched and scoped friction in Beta Alpha Psi’s Mentoring Committee, interviewing committee members to map about 19 hours of hand matching per rush",
-      "Helped ideate, design and build Mentoring Hub, a working committee site and member site that assign coffee chats and big–little pairings in one click",
-      "Presented findings and the working site to BAP leadership; the committee will run its Spring 2027 rush on it"]},
     {org:"NYU Product Management Club", logo:"pmclub", short:"Product Management Club", photos:["assets/exp/pmclub.jpg"], role:"Product Team Coordinator", when:"Feb 2026 – present", where:"New York", c:"#D49A8E", b:[
       "Teach 10 underclassmen foundational product management skills through a structured curriculum and hands-on exploratory project",
       "Recruited 25 product managers to provide current industry insights, refining the program syllabus to maximize professional relevance"]},
     {org:"NYU Stern Inter-Club Council", logo:"icc", short:"Stern Inter-Club Council", role:"Co-Director of External Affairs", when:"Sep 2025 – present", where:"New York", c:"#9FB3B8", b:[
       "Plan Stern community-wide events like Stern Club Spotlight and Wellness Week, engaging 750+ attendees and mentoring freshmen",
       "Analyze student feedback and club attendance data to enhance club inclusivity, and align event scheduling for 36+ Stern club presidents"]},
+    {org:"NYU Beta Alpha Psi, Product Management &amp; Tech", logo:"bap", short:"BAP PM&amp;T", role:"Workshop Fellow", when:"Sep – Dec 2026", where:"New York", c:"#C98B7E", b:[
+      "Researched and scoped friction in Beta Alpha Psi’s Mentoring Committee, interviewing committee members to map about 19 hours of hand matching per rush",
+      "Helped ideate, design and build Mentoring Hub, a working committee site and member site that assign coffee chats and big–little pairings in one click",
+      "Presented findings and the working site to BAP leadership; the committee will run its Spring 2027 rush on it"]},
     {org:"NYU Girls Into Venture Capital", logo:"givc", short:"Girls Into VC", role:"Fellow", when:"Feb – May 2026", where:"New York", c:"#9DB08A", b:[
       "Sourced and presented 3 startups in FoodTech, consumer, and B2B SaaS verticals, conducted market analysis, and published a VC article",
       "Pitched a seed-stage startup to a VC analyst, crafted an investment thesis, researched founder fit, and presented the competitive landscape"]},
@@ -754,7 +754,7 @@ const PROJECTS = [
    body:["A concept for a free app that connects NYC restaurants’ extra food with food pantries, shown here as a clickable prototype. I care about food tech and sustainability, so I designed a way for a restaurant to post surplus food in under 30 seconds, notify only the pantries it fits, and hand off pickup to food rescue partners, then wrote the pitch for how it could run."],
    out:["Designed and prototyped flows for restaurants, pantries and rescue drivers", "Wrote the pitch deck: problem research, trust and safety rules and a model to keep it free"],
    links:[["Try the prototype","https://spareplate.catherinetsang.com"],["View the deck","assets/docs/Spare_Plate_Deck.pdf"]]},
-  {key:"bap", logo:"bap", cat:"product", short:"BAP Mentoring Hub", title:"Mentoring Hub: matching bigs and littles in minutes", kind:"Workshop project, Beta Alpha Psi PM&amp;T, Sep – Dec 2026", r:"2deg",
+  {key:"bap", logo:"bap", cat:"product", short:"BAP Mentoring Hub", title:"Mentoring Hub: matching bigs and littles in minutes", kind:"Workshop project, Beta Alpha Psi Product Management &amp; Tech, Sep – Dec 2026", r:"2deg",
    frames:[{img:W("bap-s8")},{img:W("bap-s11")},{img:W("bap-s12")},{t:"stat",c:"teal",n:"~19 hrs",s:"of hand matching per rush, now minutes"}], cover:W("bap-s1"),
    body:["As a Workshop Fellow, I researched where Beta Alpha Psi’s Mentoring Committee was losing time, interviewing committee members to map how bigs and littles get matched. My team then designed and built Mentoring Hub, a committee site and member site that keep every form, match and update in one place, and presented it to BAP leadership; it will be implemented for the Spring 2027 rush."],
    out:["Interviewed Mentoring Committee members to pinpoint the friction", "Built two working sites: a committee hub and a member site", "Being implemented for the Spring 2027 rush"],
@@ -979,7 +979,7 @@ function shelves(){
    <div class="rail"><div class="track">${g.items.map((it,i)=>{
      const img = g.kind==="video" ? `assets/video/${it.src}.jpg` : `assets/photo/line/${it.src}`;
      return `<button class="hang shot" type="button" data-k="photo" data-g="${gi}" data-i="${i}" style="--ar:${it.ar};--jaw:${[0,7,-5,9,3,-7,5,-2][(i+gi*3)%8]}px;--a:${[-1.2,1,-.8,1.1,-1,.9][(i+gi)%6]}deg;--d:${5+(i+gi)%3}s;--dl:-${(i*.6).toFixed(1)}s" aria-label="${it.t}, ${shotLine(g,it).toLowerCase()} on ${it.cam}${g.kind==="video"?", video":""}">
-      <img class="clip" src="assets/img/clip.png" alt="" draggable="false"><span class="pr"><span class="img"><img src="${img}" alt="" ${i>3?'loading="lazy"':""} decoding="async" draggable="false">${g.kind==="video"?`<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>`:""}</span></span><span class="shot-cap"><span class="sc-t">${it.t}; ${shotLine(g,it).toLowerCase()}</span><span class="sc-c">${it.cam}</span></span></button>`}).join("")}</div></div></section>`).join("")}</div>`;
+      <img class="clip" src="assets/img/clip.png" alt="" draggable="false"><span class="pr"><span class="img"><img src="${img}" alt="" ${i>3?'loading="lazy"':""} decoding="async" draggable="false">${g.kind==="video"?`<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>`:""}</span></span><span class="shot-cap"><span class="sc-t"><i>${it.t}</i>; ${shotLine(g,it).toLowerCase()}</span><span class="sc-c">${it.cam}</span></span></button>`}).join("")}</div></div></section>`).join("")}</div>`;
 }
 const TITLES={projects:"Projects",experience:"Experience",photography:"Photography",about:"About me",contact:"Contact"};
 let curRoom=null;
@@ -1060,7 +1060,7 @@ function lbRender(){
   const g=GALLERY[LBg], it=g.items[LBi], m=lb.querySelector(".lb-media"), tok=++lbTok;
   lb.querySelector(".lb-sec").textContent=g.title;
   lb.querySelector(".lb-n").textContent=`${LBi+1} / ${g.items.length}`;
-  lb.querySelector(".lb-t").textContent=it.t||""; lb.querySelector(".lb-d").textContent=it.t?`${shotLine(g,it)} · ${it.cam}`:"";
+  lb.querySelector(".lb-t").textContent=it.t||""; lb.querySelector(".lb-t").style.fontStyle="italic"; lb.querySelector(".lb-d").textContent=it.t?`${shotLine(g,it)} · ${it.cam}`:"";
   const old=m.querySelector("video"); if(old) old.pause();
   const build=()=>{ if(tok!==lbTok) return;
     const html='<span class="lb-frame lb-in">' + (g.kind==="video"
@@ -1080,6 +1080,11 @@ lb.addEventListener("click",e=>{ if(e.target.closest(".lb-prev")) return stepLB(
 addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape"){e.stopImmediatePropagation();closeLB();} if(e.key==="ArrowRight") stepLB(1); if(e.key==="ArrowLeft") stepLB(-1); },true);
 let lbX=null; lb.addEventListener("touchstart",e=>{lbX=e.touches[0].clientX},{passive:true}); lb.addEventListener("touchend",e=>{ if(lbX===null) return; const d=e.changedTouches[0].clientX-lbX; if(Math.abs(d)>50) stepLB(d<0?1:-1); lbX=null; });
 
+
+/* keep at least two words on the last line of every text block */
+const UW_SEL='.case p,.case li,.case h2,.case .kind,.case .cap,.rec p,.rec li,.rec h3,.rec .w,.rec-proj h1,.rec-proj p,.rec-proj li,.shot-cap .sc-t,.shot-cap .sc-c,.prose p,.lb-t,.lb-d,.casenav span,.pr .cap>span';
+function unwidow(){ document.querySelectorAll(UW_SEL).forEach(el=>{ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n,last=null; while(n=w.nextNode()) if(n.data.trim()) last=n; if(last&&/\s\S+\s*$/.test(last.data)) last.data=last.data.replace(/\s+(\S+)\s*$/,"\u00a0$1"); }); }
+let uwT; new MutationObserver(()=>{ clearTimeout(uwT); uwT=setTimeout(unwidow,30); }).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* ---------- recruiter ---------- */
 function recruiter(){ showHint(false);
   stage.hidden=true; room.hidden=true; const rec=document.getElementById("rec"); rec.hidden=false; document.body.classList.add("light-top"); document.body.classList.remove("dark-red");
