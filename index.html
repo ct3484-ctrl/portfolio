@@ -303,6 +303,11 @@ body.dark-red #spot{background:radial-gradient(ellipse 60% 45% at 50% -6%,rgba(1
 .line-wrap.two{height:calc(var(--pw) * var(--lr,1.42) + 150px);margin-top:10px}
 @media (max-width:760px){.line-wrap.two{height:auto!important;margin-top:0}}
 .line-wrap.two + .line-wrap.two{margin-top:clamp(0px,2vh,24px)}
+.line-tag{max-width:1400px;margin:clamp(14px,3vh,34px) auto 0;padding:0 clamp(16px,3vw,40px);display:flex;position:relative;z-index:2}
+.line-tag span{font:600 12px/1 var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--cream);padding:8px 12px 7px;border-radius:2px;transform:rotate(-1.5deg);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.line-tag + .line-wrap.two{margin-top:0}
+.rec .pcat{font-family:var(--type);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+.rec .projs + .pcat{margin-top:34px}
 .pr .cap>span{-webkit-line-clamp:3!important}
 /* even line breaks */
 .case .kind,.case h2,.rtitle,.prose h2,.shelf-h h3,.pr .cap>span,.casenav span{text-wrap:balance}
@@ -618,6 +623,10 @@ const EXP = [
       "Collaborated with fellow interns in a design competition, winning 1st place with a proposed solution for mitigating graffiti vandalism in SF"]}
   ]},
   {g:"Leadership", items:[
+    {org:"NYU Beta Alpha Psi, PM&amp;T", short:"BAP PM&amp;T", role:"Workshop Fellow", when:"Fall 2026", where:"New York", c:"#C98B7E", b:[
+      "Researched and scoped friction in Beta Alpha Psi’s Mentoring Committee, interviewing committee members to map about 19 hours of hand matching per rush",
+      "Helped ideate, design and build Mentoring Hub, a working committee site and member site that assign coffee chats and big–little pairings in one click",
+      "Presented findings and the working site to BAP leadership; the committee will run its Spring 2027 rush on it"]},
     {org:"NYU Product Management Club", logo:"pmclub", short:"Product Management Club", photos:["assets/exp/pmclub.jpg"], role:"Product Team Coordinator", when:"Feb 2026 – present", where:"New York", c:"#D49A8E", b:[
       "Teach 10 underclassmen foundational product management skills through a structured curriculum and hands-on exploratory project",
       "Recruited 25 product managers to provide current industry insights, refining the program syllabus to maximize professional relevance"]},
@@ -634,36 +643,52 @@ const EXP = [
 ];
 
 
+const PCATS = [{k:"product",t:"Product"},{k:"strategy",t:"Marketing, strategy &amp; writing"}];
 const PROJECTS = [
-  {key:"harbor", logo:"harbor", logo2:"yc", short:"Harbor Training Modules", title:"Training sandboxes for clinical research", kind:"Harbor AI (Y Combinator, Spring 2026), product internship, summer 2026", r:"2deg",
+  {key:"harbor", cat:"product", logo:"harbor", logo2:"yc", short:"Harbor Training Modules", title:"Training sandboxes for clinical research", kind:"Harbor AI (Y Combinator, Spring 2026), product internship, summer 2026", r:"2deg",
    frames:[{img:W("hb-tour")},{img:W("hb-form")},{t:"stat",c:"teal",n:"130+",s:"users trained"},{t:"stat",c:"mustard",n:"580+",s:"monthly page viewers"}], cover:W("hb-form"),
    body:["Harbor builds an AI-native platform for clinical research. I adapted its production code with Claude Code into two Electronic Data Capture practice sandboxes, one for clinical research coordinators and one for clinical research assistants, used as modules in the Clinical Research Learning Network curriculum.","I scoped and prioritized feature requests in walkthroughs with Harbor’s CEO and CRLN’s founder, then shipped across three iterations."],
    out:["Two live sandboxes with guided, click-along tutorials","130+ users reached","580+ monthly page viewers in the CRLN curriculum"],
    links:[["Try the assistant sandbox","https://crln-learn-cra.runharbor.xyz/"],["Try the coordinator sandbox","https://crln-learn-crc.runharbor.xyz/capture/subjects"],["Read the launch post","https://runharbor.com/blog/2026-08-06-crln-and-harbor-launch-hands-on-edc-practice"]]},
-  {key:"tgtg", logo:"pmclub", short:"Too Good To Go: PM Case Study", title:"Feature Prototype for Too Good To Go", kind:"Product case study, NYU Product Management Club, spring 2026", r:"-2deg",
+  {key:"spareplate", cat:"product", short:"Spare Plate", title:"Spare Plate: tonight’s extra food, rescued before it spoils", kind:"Independent product concept and prototype, fall 2026", r:"-1deg",
+   frames:[{img:W("sp1")},{img:W("sp2")},{img:W("sp4")},{img:W("sp6")},{img:W("sp8")}], cover:W("sp5"),
+   body:["I care about food tech and sustainability, and I wanted to design something that puts technology to work for social impact. In the U.S., about 29% of the food supply goes unsold or uneaten and most of that surplus is wasted, while 1 in 7 Americans is food insecure. Restaurants have extra food at closing, but pantries usually hear about it too late, through phone calls and texts at 10 PM.","Spare Plate is a free app where NYC restaurants post surplus food in under 30 seconds, only the pantries it fits get notified and claim it first come, first served, and rescue partners like NY Common Pantry’s food rescue team handle the pickup. I designed the flows for all three users, prototyped them as a clickable app, and wrote the pitch: trust and safety rules against hoarding and no-shows, and a model that stays free through tax receipts, restaurant-group reporting and grants."],
+   out:["A clickable prototype for restaurants, pantries and rescue drivers","Posting a donation takes under 30 seconds","Late-night food held cold for an 8–11 AM pickup that fits daytime drivers","Pilot plan: one neighborhood, measure, then grow borough by borough"],
+   links:[["Try the prototype","https://spareplate.catherinetsang.com"],["View the deck","assets/docs/Spare_Plate_Deck.pdf"]]},
+  {key:"bap", cat:"product", short:"BAP Mentoring Hub", title:"Mentoring Hub: matching bigs and littles in minutes", kind:"Product workshop, NYU Beta Alpha Psi PM&amp;T, fall 2026", r:"2deg",
+   frames:[{img:W("bap-okrs")},{img:W("bap-next")},{t:"stat",c:"teal",n:"~19 hrs",s:"of hand matching per rush, now minutes"},{t:"stat",c:"mustard",n:"Spring 2027",s:"full rollout"}], cover:W("bap-vision"),
+   body:["As a PM&amp;T Workshop Fellow, I researched where NYU Beta Alpha Psi’s Mentoring Committee was losing time. Through interviews with committee members, we found that what makes a good big–little match was never recorded in one place, so the committee rebuilt it by hand in spreadsheets at every stage of rush: about 19 hours of matching each cycle.","My team scoped the problem and designed and built Mentoring Hub: a committee site that sorts form responses, plans Meet the Mentors and Bonding with the Bigs, and assigns coffee chats and final pairings in one click, plus a member site where candidates and bigs explore their matches. We presented our findings and the working site to BAP leadership, and it will run the Spring 2027 rush."],
+   out:["Interviews with Mentoring Committee members to map the friction","Two working sites: the committee hub and the member site","Every match explains itself, and the committee can override it","Rolling out for the Spring 2027 rush"],
+   links:[["Try the prototype","https://spontaneous-brioche-8ccb65.netlify.app/"]]},
+  {key:"tgtg", cat:"product", logo:"pmclub", short:"Too Good To Go: PM Case Study", title:"Feature Prototype for Too Good To Go", kind:"Product case study, NYU Product Management Club, spring 2026", r:"-2deg",
    frames:[{img:W("tg16")},{img:W("tg7")},{img:W("tg10")},{img:W("tg15")},{img:W("tg18")}], cover:W("tg14"),
    body:["Too Good To Go sells surprise bags of surplus restaurant food. Over a 10-week program I interviewed seven users and found that the surprise, the app’s main selling point, was also its biggest source of distrust: people didn’t want a total gamble.","My proposal was a public comment section on each restaurant’s surprise bags, so buyers can see what they actually received beyond a star rating. I scoped an MVP, prototyped the feature, and pitched it to product manager judges."],
    out:["Seven user interviews that surfaced seven pain points","MVP: an externally monitored forum with a small set of restaurants","Target: 30% more repeat purchases among comment viewers within three months"], links:[["View the deck","assets/docs/Too_Good_To_Go_PM_Case_Study.pdf"]]},
-  {key:"aav", short:"Asian American Voices Corporate Giving Analysis", title:"Corporate giving in a shifting landscape", kind:"Independent research, Asian American Voices Foundation, summer 2026", r:"-1deg",
-   frames:[{img:W("av1")},{img:W("av3")},{img:W("av10")},{img:W("av12")}], cover:W("av3"),
-   body:["As an operations intern, I asked whether the move away from DEI branding has changed how companies give to local nonprofits. I reached out to 30+ Bay Area companies and spoke with professionals across 5+ industries.","Local giving has largely held steady while the language around it shifted to “community impact,” and employee resource groups favor direct-service causes and event tickets. I recommended AAV host and attend more galas and events, and consider a student scholarship."],
-   out:["30+ companies contacted, 25% response rate","Conversations across 5+ industries","Recommendations shared with AAV’s team"], links:[["View the deck","assets/docs/AAV_Corporate_Giving_Research.pdf"]]},
-  {key:"givc", logo:"givc", short:"Blackbird Labs: Substack Article", title:"Blackbird: the future of eating out", kind:"Article, NYU Girls Into Venture Capital, spring 2026", r:"-2deg",
-   frames:[{t:"prop",c:"teal",icon:"clip",s:"Published by NYU Girls Into VC"},{t:"prop",c:"pink",icon:"receipt",s:"Restaurant memberships and loyalty"},{t:"title",c:"red",h:"“The future of eating out”"},{t:"stamp",c:"cream",h:"Read the article"}], cover:W("blackbird"),
-   body:["An article I wrote on Blackbird, a payments and loyalty startup for restaurants. It looks at how Blackbird gives restaurants back their guest data, and what that could mean for how we dine out."],
-   out:[], links:[["Read the article","https://girlsintovcatnyu.substack.com/p/blackbird-the-future-of-eating-out"]]},
-  {key:"bobst", short:"Bobst Wellness Cafe", title:"Bobst Wellness Cafe", kind:"Team proposal, NYU Stern Social Impact Fellows, built around UN Sustainable Development Goal 3", r:"3deg",
+  {key:"hecate", cat:"product", logo:"pmclub", short:"Salesforce Case Competition", title:"Hecate: keeping Salesforce central as the dashboard disappears", kind:"Product case competition, NYU Product Management Club × Salesforce, spring 2026", r:"1deg",
+   frames:[{img:W("hc5")},{img:W("hc7")},{img:W("hc8")},{img:W("hc10")}], cover:W("hc1"),
+   body:["Salesforce set the prompt: as companies build their own AI tools and stop logging into CRM dashboards, how does Salesforce stay the central system of intelligence? With three teammates, I focused on mid-market companies, which are big enough to need a CRM but rarely have dedicated Salesforce support, and are being offered cheaper AI-built alternatives.","We proposed Hecate, an AI layer that works across Salesforce products and partner apps like Slack. It surfaces deal insights as they happen, writes key updates back to the CRM in one tap with the user’s approval, and recommends next steps, so the data stays clean without anyone opening a dashboard. We pitched it live at Salesforce Tower to product manager judges."],
+   out:["A typical deal-status lookup cut from 55+ minutes to under 3 in our side-by-side walkthrough","KPIs: 2% lower month-over-month churn over six months, 20% more data input from mid-market companies, 20% fewer taps per task","Presented at Salesforce Tower in New York"], links:[["View the deck","assets/docs/Hecate_Salesforce_Case_Competition.pdf"]]},
+  {key:"cpf", cat:"strategy", short:"Chelsea Piers Fitness Marketing Plan", title:"Chelsea Piers Fitness: work hard, play harder together", kind:"Team marketing plan, Intro to Marketing, NYU Stern, fall 2026", r:"1deg",
+   frames:[{img:W("cpf9")},{img:W("cpf14")},{img:W("cpf19")},{img:W("cpf22")},{img:W("cpf24")}], cover:W("cpf1"),
+   body:["Our client question: should Chelsea Piers Fitness lean into the Chelsea Piers heritage, or compete as a standalone luxury brand? With Angela Fang and Veyd Trivedi, I recommended dropping the heritage and repositioning CPF around disciplined hedonism: a luxury gym where single New Yorkers aged 21 to 44 work out and meet each other.","We built the case from MRI-Simmons, Mintel and IBISWorld data and a tour of CPF Flatiron. Our segment is about 2.5 times as likely as the average adult to use dating apps and twice as likely to go out to bars and clubs, and singles already choose Equinox. We proposed two activations, members-only wellness raves and a Valentine’s Day Meet Cutes × CPF photobooth, backed by a budget, break-even math and three forecasts."],
+   out:["Each member is worth about $13,600 in lifetime value","Six raves pay for themselves if 150 regulars stay about 3 weeks longer","Meet Cutes’ reach could bring in about 186 new members a month"],
+   links:[["View the deck","https://www.canva.com/design/DAHcVBy4-vQ/view"]]},
+  {key:"bobst", cat:"strategy", short:"Bobst Wellness Cafe", title:"Bobst Wellness Cafe", kind:"Team proposal, NYU Stern Social Impact Fellows, built around UN Sustainable Development Goal 3", r:"3deg",
    frames:[{img:W("bo5-photo")},{img:W("bo6-photo")},{img:W("bo7")},{img:W("bo13")}], cover:W("bo6-photo"),
    body:["As part of NYU Stern’s Social Impact Fellows program, my team of five proposed turning the vending area on Bobst Library’s lower level into a student wellness cafe: healthier snacks and teas on Dining Dollars, and a corner of QR-linked meditations and study resources.","We surveyed 70 students and pitched the idea to Bobst’s Director of Budget and Finance and the Libraries’ Chief of Staff. Their feedback pointed us toward a healthier-vending pilot first."],
    out:["Won 1st place in the Social Impact Fellows program","70 student survey responses","51.5% said Bobst doesn’t help lower their stress","Feedback from two library leaders shaped the next step"], links:[["View the deck","assets/docs/Bobst_Wellness_Cafe_Deck.pdf"]]},
-  {key:"blankst", logo:"givc", short:"Blank Street Company Overview", title:"Blank Street and the venture capital behind it", kind:"Company presentation, NYU Girls Into Venture Capital, spring 2026", r:"2deg",
+  {key:"aav", cat:"strategy", short:"Asian American Voices Corporate Giving Analysis", title:"Corporate giving in a shifting landscape", kind:"Independent research, Asian American Voices Foundation, summer 2026", r:"-1deg",
+   frames:[{img:W("av1")},{img:W("av3")},{img:W("av10")},{img:W("av12")}], cover:W("av3"),
+   body:["As an operations intern, I asked whether the move away from DEI branding has changed how companies give to local nonprofits. I reached out to 30+ Bay Area companies and spoke with professionals across 5+ industries.","Local giving has largely held steady while the language around it shifted to “community impact,” and employee resource groups favor direct-service causes and event tickets. I recommended AAV host and attend more galas and events, and consider a student scholarship."],
+   out:["30+ companies contacted, 25% response rate","Conversations across 5+ industries","Recommendations shared with AAV’s team"], links:[["View the deck","assets/docs/AAV_Corporate_Giving_Research.pdf"]]},
+  {key:"blankst", cat:"strategy", logo:"givc", short:"Blank Street Company Overview", title:"Blank Street and the venture capital behind it", kind:"Company presentation, NYU Girls Into Venture Capital, spring 2026", r:"2deg",
    frames:[{img:W("bs04")},{img:W("bs05")},{img:W("bs06")}], cover:W("bs01"),
    body:["As a Girls Into VC fellow, I researched a company and its connection to venture capital, then presented it to the fellowship. I chose Blank Street, the coffee chain founded in Brooklyn in 2020, and designed the deck myself.","It covers how Blank Street grew to about 90 locations with small, automated stores, why investors backed it through a Series B, the critiques it faces from independent coffee shops and its own workers, and what could come next."],
    out:["Designed the full 10-slide deck in Figma","Presented to the NYU Girls Into VC fellowship"], links:[["View the deck","assets/docs/GIVC_Blank_Street.pdf"]]},
-  {key:"hecate", logo:"pmclub", short:"Salesforce Case Competition", title:"Hecate: keeping Salesforce central as the dashboard disappears", kind:"Product case competition, NYU Product Management Club × Salesforce, spring 2026", r:"1deg",
-   frames:[{img:W("hc5")},{img:W("hc7")},{img:W("hc8")},{img:W("hc10")}], cover:W("hc1"),
-   body:["Salesforce set the prompt: as companies build their own AI tools and stop logging into CRM dashboards, how does Salesforce stay the central system of intelligence? With three teammates, I focused on mid-market companies, which are big enough to need a CRM but rarely have dedicated Salesforce support, and are being offered cheaper AI-built alternatives.","We proposed Hecate, an AI layer that works across Salesforce products and partner apps like Slack. It surfaces deal insights as they happen, writes key updates back to the CRM in one tap with the user’s approval, and recommends next steps, so the data stays clean without anyone opening a dashboard. We pitched it live at Salesforce Tower to product manager judges."],
-   out:["A typical deal-status lookup cut from 55+ minutes to under 3 in our side-by-side walkthrough","KPIs: 2% lower month-over-month churn over six months, 20% more data input from mid-market companies, 20% fewer taps per task","Presented at Salesforce Tower in New York"], links:[["View the deck","assets/docs/Hecate_Salesforce_Case_Competition.pdf"]]}
+  {key:"givc", cat:"strategy", logo:"givc", short:"Blackbird Labs: Substack Article", title:"Blackbird: the future of eating out", kind:"Article, NYU Girls Into Venture Capital, spring 2026", r:"-2deg",
+   frames:[{t:"prop",c:"teal",icon:"clip",s:"Published by NYU Girls Into VC"},{t:"prop",c:"pink",icon:"receipt",s:"Restaurant memberships and loyalty"},{t:"title",c:"red",h:"“The future of eating out”"},{t:"stamp",c:"cream",h:"Read the article"}], cover:W("blackbird"),
+   body:["An article I wrote on Blackbird, a payments and loyalty startup for restaurants. It looks at how Blackbird gives restaurants back their guest data, and what that could mean for how we dine out."],
+   out:[], links:[["Read the article","https://girlsintovcatnyu.substack.com/p/blackbird-the-future-of-eating-out"]]}
 ];
 
 
@@ -840,8 +865,9 @@ const FIT=` onload="this.parentNode.style.setProperty('--ar',this.naturalWidth/t
 const printImg=(src,c,ar)=>`<span class="img" style="--ph:${ph(c||"brown")};--ar:${ar||"4/5"}">${src?`<img src="${src}" alt=""${FIT}>`:""}</span>`;
 const logoImg=(it,ar,dev)=>`<span class="img logoimg${dev?" develop":""}" style="--ar:${ar}">${it.logo?`<img class="lg" src="assets/logo/logo-${it.logo}.png" alt="${it.org} logo">`:`<span class="typed lgt">${it.short}</span>`}</span>`;
 const lines={
-  projects:()=>{ const it=PROJECTS.map(p=>({inner:printImg(p.cover||(p.frames.find(f=>f.img)||{}).img,"teal","16/9")+`<span class="cap"><span>${p.short}</span></span>`})), h=Math.ceil(it.length/2);
-    return hangLine(it.slice(0,h),"projects",0,"two",h)+hangLine(it.slice(h),"projects",h,"two",h); },
+  projects:()=>{ const mx=Math.max(...PCATS.map(c=>PROJECTS.filter(p=>p.cat===c.k).length));
+    return PCATS.map(c=>{ const st=PROJECTS.findIndex(p=>p.cat===c.k), it=PROJECTS.filter(p=>p.cat===c.k).map(p=>({inner:printImg(p.cover||(p.frames.find(f=>f.img)||{}).img,"teal","16/9")+`<span class="cap"><span>${p.short}</span></span>`}));
+      return `<p class="line-tag"><span>${c.t}</span></p>`+hangLine(it,"projects",st,"two",mx); }).join(""); },
   experience:()=>{ let st=0; const mx=Math.max(...EXP.map(g=>g.items.length)); return EXP.map(g=>{ const h=hangLine(g.items.map(it=>({inner:logoImg(it,"1/1")+`<span class="cap"><span>${it.short}</span></span>`})),"experience",st,"two",mx); st+=g.items.length; return h; }).join(""); },
   photography:()=>shelves()
 };
@@ -903,7 +929,7 @@ function caseFor(kind,i){
     text=`<p class="kind">Film and digital</p><h2>Frame ${i+1}</h2><p>Your photograph goes here.</p>`;
   }
   const back=`<button class="back" type="button" data-backline="${kind}">${left} Back to the line</button>`;
-  room.querySelectorAll(".line-wrap,.case,.casenav,.secnav").forEach(e=>e.remove());
+  room.querySelectorAll(".line-wrap,.line-tag,.case,.casenav,.secnav").forEach(e=>e.remove());
   room.insertAdjacentHTML("beforeend",`<div class="case"><div>${big}</div><div>${back}<div style="height:18px"></div>${text}</div></div>
    <nav class="casenav" aria-label="Prints"><button type="button" data-goto="${(i+n-1)%n}" data-k="${kind}"><small>Previous print</small><span>${nm(prev)}</span></button><button class="nx" type="button" data-goto="${(i+1)%n}" data-k="${kind}"><small>Next print</small><span>${nm(next)}</span></button></nav>`);
   document.body.classList.remove("dark-red"); window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
@@ -961,7 +987,7 @@ function recruiter(){ showHint(false);
   document.getElementById("recIn").innerHTML=`
   <div class="rec-head"><img src="assets/headshot.jpg" alt="Catherine Tsang"><div><h1>Catherine Tsang</h1><p>NYU Stern student in finance and marketing, minor in public policy. Product Manager at Develop for Good; previously product at Harbor AI (YC).</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="mailto:${EMAIL}">${EMAIL}</a><a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume PDF ${ext}</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ${ext}</a></div></div></div>
-  <section><h2>Projects</h2><div class="projs">${PROJECTS.map((p,i)=>`<a class="proj" href="#projects" data-open="${i}"><div class="im">${p.cover?`<img src="${p.cover}" alt="">`:`<div style="height:100%;display:grid;place-items:center;background:${ph("teal")};color:#F2E7D3;text-transform:uppercase;text-align:center;padding:10%">${p.short}</div>`}</div><h3>${p.title}</h3><p>${p.kind}</p></a>`).join("")}</div></section>
+  <section><h2>Projects</h2><div>${PCATS.map(c=>`<h3 class="pcat">${c.t}</h3><div class="projs">${PROJECTS.map((p,i)=>p.cat!==c.k?"":`<a class="proj" href="#projects" data-open="${i}"><div class="im">${p.cover?`<img src="${p.cover}" alt="">`:`<div style="height:100%;display:grid;place-items:center;background:${ph("teal")};color:#F2E7D3;text-transform:uppercase;text-align:center;padding:10%">${p.short}</div>`}</div><h3>${p.title}</h3><p>${p.kind}</p></a>`).join("")}</div>`).join("")}</div></section>
   ${EXP.map(g=>`<section><h2>${g.g}</h2><div>${g.items.map(it=>`<div class="job"><h3>${it.role}</h3><span class="w">${it.when}</span><p class="org">${it.org}, ${it.where}</p><ul>${it.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>`).join("")}
   <section><h2>Education</h2><div><div class="job"><h3>B.S. in Business, NYU Stern</h3><span class="w">2025 – 2029</span><p class="org">Concentrations in finance and marketing, minor in public policy and management</p></div></div></section>
   <section style="border:0"><h2>Skills</h2><div><p style="margin:0">Cantonese (native), Agile (Kanban, Scrum), Adobe Lightroom, Canva, Claude Code, Figma, PowerPoint</p></div></section>`;
