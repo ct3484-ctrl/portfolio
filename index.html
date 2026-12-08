@@ -330,7 +330,7 @@ body.dark-red #spot{background:radial-gradient(ellipse 60% 45% at 50% -6%,rgba(1
 .secnav a:hover{color:var(--cream)}.secnav a.next{margin-left:auto}
 .secnav a:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.secnav a{animation:none}}
-.orglogos{display:flex;gap:12px;align-items:center;margin:0 0 16px}.orglogos .orglogo{margin:0}
+.orglogos{display:flex;gap:12px;align-items:center;margin:0 0 16px}.orglogos .orglogo{margin:0}.orglogos .orglogo+.orglogo{width:40px;height:40px;border-radius:10px}
 /* about: Stern print */
 .about-stack{position:relative}
 .about-stack img.stern,.case .about-stack img.stern{position:absolute;inset:auto;right:-16%;bottom:-9%;object-fit:contain;width:64%;height:auto;z-index:2;transform:rotate(5deg);box-shadow:0 18px 34px -10px rgba(0,0,0,.85)}
@@ -706,7 +706,7 @@ const EXP = [
       "Lead an 8-person remote team of student engineers and designers in the redesign of MICOP’s website with a streamlined donation portal",
       "Run weekly client and internal team meetings, translating MICOP’s requests into a PRD, project roadmap, and feature prioritizations",
       "Align designers’ mockups and engineers’ HTML/CSS/JS build on a 16-week timeline, validated through research and usability testing"]},
-    {org:"Harbor AI (Y Combinator, Spring 2026)", logo:"harbor", logo2:"yc", short:"Harbor AI", role:"Product Management Intern", when:"Jul – Aug 2026", where:"San Francisco", c:"#DDB463", b:[
+    {org:"Harbor AI (Y Combinator, Spring 2026)", logo:"harbor", logo2:"yc", short:"Harbor AI", role:"Product Management Intern", when:"Jul – Aug 2026", where:"San Francisco", c:"#DDB463", b:[
       "Adapted Harbor’s production code into 2 Electronic Data Capture (EDC) training sandboxes via Claude Code, reaching 130+ users",
       "Launched the sites as practice modules within the Clinical Research Learning Network (CRLN) curriculum, drawing 580+ monthly page viewers",
       "Scoped and prioritized feature requests in site walkthroughs with Harbor’s CEO and CRLN’s founder, shipping across 3 iterations"]},
@@ -1024,7 +1024,7 @@ function caseFor(kind,i){
     big=`<div class="big">${ph0?`<div class="img develop" style="--ar:4/3"><img src="${ph0}" alt="${it.short}"${FIT}></div>`:logoImg(it,"4/3",true).replace(/^<span/,"<div").replace(/span>$/,"div>")}<span class="cap">${it.when}</span></div>
 `;
     if((it.photos||[]).length>1){ const secs=it.photos.slice(1,3).map((p,k)=>`<button type="button" class="big sec s${k}" aria-label="Bring this photo to the front"><div class="img" style="--ar:3/2"><img src="${p}" alt=""${FIT}></div></button>`).join(""); big=`<div class="stack">${big.replace('<div class="big">','<div class="big main">').replace(/<\/div>\s*$/,secs+"</div>")}</div>`; }
-    text=`${ph0&&it.logo?logoTag(it):""}<p class="kind">${it.role}, ${it.where}</p><h2>${it.org}</h2><ul class="out">${it.b.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    text=`${(ph0||it.logo2)&&it.logo?logoTag(it):""}<p class="kind">${it.role}, ${it.where}</p><h2>${it.org}</h2><ul class="out">${it.b.map(x=>`<li>${x}</li>`).join("")}</ul>`;
   } else {
     big=`<div class="big"><div class="img develop" style="--ar:3/2;--ph:${ph(it.c)}">${it.photo?`<img src="${it.photo}" alt="">`:""}</div><span class="cap">Frame ${i+1}</span></div>`;
     text=`<p class="kind">Film and digital</p><h2>Frame ${i+1}</h2><p>Your photograph goes here.</p>`;
