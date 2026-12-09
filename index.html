@@ -335,6 +335,9 @@ body.dark-red #spot{background:radial-gradient(ellipse 60% 45% at 50% -6%,rgba(1
 .about-stack{position:relative}
 .about-stack img.stern,.case .about-stack img.stern{position:absolute;inset:auto;right:-16%;bottom:-9%;object-fit:contain;width:64%;height:auto;z-index:2;transform:rotate(5deg);box-shadow:0 18px 34px -10px rgba(0,0,0,.85)}
 @media (max-width:900px){.case .about-stack img.stern{right:-10%}}@media (max-width:600px){.case .about-stack img.stern{right:-4%;width:58%}}
+.about-stack .hometown{position:static;margin:15% 0 0 18px;display:grid;gap:4px;font-family:var(--type);font-size:13px;line-height:1.5;color:var(--cream);letter-spacing:.02em}
+.about-stack .hometown b{display:inline-block;width:7ch;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-3)}
+@media (max-width:600px){.about-stack .hometown{font-size:12px;margin-left:10px;margin-top:16%}.about-stack .hometown b{font-size:10px}}
 /* recruiter project page */
 .rec-proj{max-width:760px;margin:0 auto}
 .rec-proj .back{background:none;border:0;padding:0;font:inherit;color:var(--ink-2);cursor:pointer;margin-bottom:26px;display:inline-block;text-decoration:none}
@@ -991,7 +994,7 @@ function openRoom(key){ curRoom=key; if(typeof introsw!=='undefined'){ introsw.h
   window.scrollTo(0,0); light(innerWidth/2,innerHeight*.45,520);
   let body="";
   if(lines[key]) body=`<div class="lamp" aria-hidden="true"></div>`+lines[key]();
-  if(key==="about") body=`<div class="split"><figure class="big case about-stack" style="display:block;margin:0;padding:0 0 14%;background:none;box-shadow:none"><div class="big" style="padding:14px 14px 48px;position:relative"><div class="img develop" style="--ar:4/5;aspect-ratio:4/5;position:relative;overflow:hidden"><img src="assets/headshot.jpg" alt="Catherine Tsang" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div><img class="stern" src="assets/logo/stern.png" alt="NYU Stern"></div></figure>
+  if(key==="about") body=`<div class="split"><figure class="big case about-stack" style="display:block;margin:0;padding:0 0 2%;background:none;box-shadow:none"><div class="big" style="padding:14px 14px 48px;position:relative"><div class="img develop" style="--ar:4/5;aspect-ratio:4/5;position:relative;overflow:hidden"><img src="assets/headshot.jpg" alt="Catherine Tsang" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div><img class="stern" src="assets/logo/stern.png" alt="NYU Stern"></div><figcaption class="hometown"><span><b>From</b>San Francisco, CA</span><span><b>Now</b>New York, NY</span></figcaption></figure>
     <div class="prose bio">
     <p>Hi! My name is Catherine. I’m a sophomore at NYU Stern studying finance and marketing, with a minor in public policy and management. I’m passionate about bridging the intersection between business, technology, and social impact. This past summer, I built and shipped products for Harbor (YC ’26), an AI-native platform for clinical research, and interned for Garry Tan’s Asian American Voices Foundation, where I helped raise $360k and researched the catalysts behind Fortune 500 companies’ charitable giving.</p>
     <p>I currently serve as a Product Manager for Develop for Good, where I lead a team of student designers and engineers to redesign a nonprofit’s technological platforms. At NYU, I’m involved in various school clubs: Stern Inter-Club Council, Product Management Club, and Beta Alpha Psi.</p>
