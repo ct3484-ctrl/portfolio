@@ -915,7 +915,7 @@ function openCan(){ canHint(false);
   requestAnimationFrame(step);
 }
 function showHint(on){ const h=document.getElementById("hint"); h.hidden=!on; requestAnimationFrame(()=>h.classList.toggle("on",on)); }
-function toHome(instant){ showHint(true); canHint(false); if(typeof preClear==='function' && !preBusy) preClear(); if(typeof introsw!=='undefined') introsw.hidden=true;
+function toHome(instant){ syncNav(false); showHint(true); canHint(false); if(typeof preClear==='function' && !preBusy) preClear(); if(typeof introsw!=='undefined') introsw.hidden=true;
   rolling=false; mode="home"; can.hidden=true; leader.hidden=true; clipA=-1e9; clipB=1e9; target=reduce?0:38; if(instant){ speed=target; offset=-(homeM()+G.P); }
   document.getElementById("top").classList.add("on"); document.getElementById("skipbar").hidden=true;
   segs.forEach(s=>s.el.tabIndex=0); light(G.w/2,G.v?G.h/2:G.base,520);
@@ -926,7 +926,7 @@ document.getElementById("skip").addEventListener("click",()=>{ canHint(false); i
 
 document.getElementById("rewind").addEventListener("click",()=>{
   for(let t=0;t<700;t+=28) noise(t/1000,.01,.06,3600,"highpass");
-  if(location.hash!=="#home"&&location.hash!=="") history.pushState(null,"","#home");
+  if(location.hash!=="#home"&&location.hash!=="") history.pushState(null,"","#home"); syncNav(false);
   if(typeof abortPre==="function") abortPre(); stage.hidden=false; room.hidden=true; document.getElementById("rec").hidden=true; document.body.classList.remove("light-top","dark-red"); window.scrollTo(0,0); introSetup();
 });
 /* drag + wheel */
@@ -987,7 +987,7 @@ function shelves(){
 }
 const TITLES={projects:"Projects",experience:"Experience",photography:"Photography",about:"About me",contact:"Contact"};
 let curRoom=null;
-function openRoom(key){ curRoom=key; if(typeof introsw!=='undefined'){ introsw.hidden=true; if(!preBusy) preClear(); } showHint(false); canHint(false);
+function openRoom(key){ syncNav(false); curRoom=key; if(typeof introsw!=='undefined'){ introsw.hidden=true; if(!preBusy) preClear(); } showHint(false); canHint(false);
   stage.hidden=true; room.hidden=false; document.getElementById("rec").hidden=true; document.body.classList.remove("light-top");
   document.getElementById("top").classList.add("on"); document.getElementById("skipbar").hidden=true;
   document.body.classList.toggle("dark-red", !!lines[key]);
@@ -1090,7 +1090,7 @@ const UW_SEL='.case p,.case li,.case h2,.case .kind,.case .cap,.rec p,.rec li,.r
 function unwidow(){ document.querySelectorAll(UW_SEL).forEach(el=>{ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n,last=null; while(n=w.nextNode()) if(n.data.trim()) last=n; if(last&&/\s\S+\s*$/.test(last.data)) last.data=last.data.replace(/\s+(\S+)\s*$/,"\u00a0$1"); }); }
 let uwT; new MutationObserver(()=>{ clearTimeout(uwT); uwT=setTimeout(unwidow,30); }).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* ---------- recruiter ---------- */
-function recruiter(){ showHint(false);
+function recruiter(){ syncNav(true); showHint(false);
   stage.hidden=true; room.hidden=true; const rec=document.getElementById("rec"); rec.hidden=false; document.body.classList.add("light-top"); document.body.classList.remove("dark-red");
   document.getElementById("top").classList.add("on"); document.getElementById("skipbar").hidden=true; canHint(false); introsw.hidden=true; preClear(); window.scrollTo(0,0); document.title="Catherine Tsang · Recruiter view";
   document.getElementById("recIn").innerHTML=`
@@ -1115,12 +1115,11 @@ function recProject(i){ const p=PROJECTS[i]; if(!p) return; recruiter();
   document.title="Catherine Tsang · "+p.short; window.scrollTo(0,0); }
 
 /* ---------- routing ---------- */
+function syncNav(isRec){ const l=document.getElementById("recLink"); const h=isRec?"#home":"#recruiter"; if(l.getAttribute("href")===h) return; l.innerHTML = isRec ? "Film<span class=\"xl\"> view</span>" : "Recruiter<span class=\"xl\"> view</span>"; l.href=h; }
 let introDone=false;
 function route(){
   const k=location.hash.slice(1);
-  const isRec=k==="recruiter"||k.startsWith("recruiter-p");
-  document.getElementById("recLink").innerHTML = isRec ? "Film<span class=\"xl\"> view</span>" : "Recruiter<span class=\"xl\"> view</span>";
-  document.getElementById("recLink").href = isRec ? "#home" : "#recruiter";
+  syncNav(k==="recruiter"||k.startsWith("recruiter-p"));
   if(k.startsWith("recruiter-p")) return recProject(+k.slice(11));
   if(k==="recruiter") return recruiter();
   if(TITLES[k]) { introDone=true; return openRoom(k); }
@@ -1273,7 +1272,7 @@ async function runCamera0(){
 }
 function runCamera(){ return runCamera0().catch(e=>{ if(e!=="abort") throw e; }); }
 
-geom(); ensureSegs(); addEventListener("hashchange",route); route();
+geom(); ensureSegs(); addEventListener("hashchange",route); addEventListener("popstate",()=>syncNav(/^#recruiter/.test(location.hash))); addEventListener("pageshow",e=>{ if(e.persisted) route(); }); route();
 </script>
 </body>
 </html>
